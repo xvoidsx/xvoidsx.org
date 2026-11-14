@@ -360,6 +360,30 @@
     }
     .section-intro { margin: 0; color: var(--muted); font-size: 17px; }
 
+    /* models lead — local AI first, above the fold */
+    .models-lead { padding: clamp(48px, 6vw, 90px) 0; }
+    .models-lead .section-head { margin-bottom: 34px; }
+    .model-cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--hair);
+      border: 1px solid var(--hair);
+    }
+    .model-card { padding: 26px; background: var(--bg); }
+    .model-card b { display: block; margin-bottom: 16px; color: var(--green); font: 500 11px/1 var(--mono); }
+    .model-card h3 { margin: 0 0 8px; font-size: 24px; }
+    .model-card h3 span { color: var(--pink); }
+    .model-card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .model-count { display: block; margin-top: 18px; color: var(--ink); font: 600 clamp(34px, 4vw, 52px)/1 var(--display); }
+    .model-count small { color: var(--muted); font: 500 12px/1 var(--mono); }
+    .models-lead-foot { max-width: 820px; margin: 26px 0 0; color: var(--muted); font-size: 17px; }
+    .models-lead-foot strong { color: var(--ink); font-weight: 600; }
+    .models-lead-foot a { color: var(--cyan); text-decoration: none; }
+    .models-lead-foot a:hover, .models-lead-foot a:focus-visible { color: var(--pink); outline: 0; }
+    .now-list p a { color: var(--cyan); text-decoration: none; }
+    .now-list p a:hover, .now-list p a:focus-visible { color: var(--pink); outline: 0; }
+
     .now-panel {
       position: relative;
       display: grid;
@@ -843,7 +867,7 @@
       .hero { gap: 44px; }
       .hero-window { transform: none; box-shadow: 10px 10px 0 color-mix(in srgb, var(--cyan) 11%, transparent); }
       .hero-stage { width: calc(100% - 10px); margin: 0; }
-      .section-head, .now-panel, .manifesto, .community-panel, .shop-wrap, .sponsor-panel { grid-template-columns: 1fr; }
+      .section-head, .now-panel, .manifesto, .community-panel, .shop-wrap, .sponsor-panel, .model-cards { grid-template-columns: 1fr; }
       .now-call, .community-call, .sponsor-call { border-right: 0; border-bottom: 1px solid var(--hair); }
       .community-call::after { position: static; display: block; margin-top: 28px; }
       .manifesto-line { position: static; }
@@ -911,6 +935,7 @@
       <a href="#now">now</a>
       <a href="#why">why</a>
       <a href="#projects">projects</a>
+      <a href="models.html">models</a>
       <a href="papers.html">papers</a>
       <a href="#people">operators</a>
       <a href="#community">community</a>
@@ -930,6 +955,7 @@
           <p class="hero-lead"><strong>xvoidsx is a small independent collective making computers personal, playful, and yours again.</strong> We build an operating system, open agents, smallweb software, music tools, and the machines that bring it all together.</p>
           <div class="hero-actions">
             <a class="button" href="#projects">enter the constellation</a>
+            <a class="button secondary" href="models.html">our models ↗</a>
             <a class="button secondary" href="https://navi.xvoidsx.org/">get navi 1.7 ↗</a>
           </div>
         </div>
@@ -950,6 +976,18 @@
     </div>
 
     <div class="page">
+      <section class="models-lead" aria-labelledby="models-lead-title">
+        <div class="section-head">
+          <div><span class="section-num">LOCAL AI</span><h2 id="models-lead-title">Small models, pulled quietly.</h2></div>
+          <p class="section-intro">Two open models, 548 downloads in their first week — no launch posts, no likes, no promotion. The 4B is the benchmark, and it is the one people reach for.</p>
+        </div>
+        <div class="model-cards">
+          <article class="model-card"><b>4B HERETIC // THE BENCHMARK</b><h3>DeepSeek-V4-Pro-Qwen3.5-4B <span>heretic</span></h3><p>Decensored with the Heretic method. 4.66B parameters, ~9.3 GB — the biggest model that still runs well on an old laptop. 69 to 167 downloads in two days.</p><span class="model-count">167 <small>downloads</small></span></article>
+          <article class="model-card"><b>9B HERETIC // THE TIER ABOVE</b><h3>DeepSeek-V4-Pro-Qwen3.5-9B <span>heretic</span></h3><p>The same method at 9.41B parameters, ~19 GB. Already in hand while the lab builds toward 12B and up.</p><span class="model-count">381 <small>downloads</small></span></article>
+        </div>
+        <p class="models-lead-foot"><strong>The stack behind them is LFM3 + sitegeist:</strong> a 1.7B model driving a real browser on a 2014 ThinkPad, local-first, no cloud. <a href="models.html">Read the write-up ↗</a> · <a href="sitegeist.html">sitegeist ↗</a> · <a href="https://huggingface.co/xxvoidsxx">Hugging Face ↗</a></p>
+      </section>
+
       <section id="why" aria-labelledby="why-title">
         <div class="section-head">
           <div><span class="section-num">01</span><h2 id="why-title">Small by design. Ambitious by nature.</h2></div>
@@ -978,6 +1016,7 @@
             <p>What the collective is tuned to at this moment.</p>
           </div>
           <ul class="now-list">
+            <li><span class="now-meta"><span class="now-status">LOCAL AI</span><time class="now-date" datetime="2026-11-14">14 November 2026</time></span><p>Two open models pulled <strong>548 times</strong> in their first week — with no promotion at all. The 4B heretic is the one people reach for. <a href="models.html">Read the write-up</a>.</p></li>
             <li><span class="now-meta"><span class="now-status">STABLE</span><time class="now-date" datetime="2026-10-14">14 October 2026</time></span><p>navi 1.7 “mika” is stable and validated on real hardware — and 2.0 “eiri” rolls alongside it. Two channels, one system.</p></li>
             <li><span class="now-meta"><span class="now-status">OUTREACH</span><time class="now-date" datetime="2026-09-25">25 September 2026</time></span><p>The xvoidsx sponsorship program is live. We’re talking to hardware makers, infrastructure companies, and AI labs who want to fund open, agent-native computing.</p></li>
             <li><span class="now-meta"><span class="now-status">HORIZON</span><span class="now-date">on the horizon</span></span><p>accela (our browser), blackice (our adblocker), and naviCast (open casting) — the next layer of the stack.</p></li>
@@ -1127,7 +1166,7 @@
           </article>
           <article class="project" data-kind="system">
             <div class="project-code">MODELS / 013<span>open weights, local first</span></div>
-            <div><h3>open models</h3><p>We research open-weight models and build them into open systems. navi ships ollama out of the box — models run on your machine, not in someone's cloud. Hey Lain hears you locally, Hermes answers locally. Open weights are the foundation; your hardware is the datacenter.</p><div class="project-links"><a class="text-link" href="https://navi.xvoidsx.org/">see it in navi</a><a class="text-link" href="papers.html">papers</a><a class="text-link" href="https://huggingface.co/xxvoidsxx">huggingface</a></div></div>
+            <div><h3>open models</h3><p>We research open-weight models and build them into open systems. navi ships ollama out of the box — models run on your machine, not in someone's cloud. Hey Lain hears you locally, Hermes answers locally. Open weights are the foundation; your hardware is the datacenter.</p><div class="project-links"><a class="text-link" href="models.html">read the write-up</a><a class="text-link" href="https://navi.xvoidsx.org/">see it in navi</a><a class="text-link" href="papers.html">papers</a><a class="text-link" href="https://huggingface.co/xxvoidsxx">huggingface</a></div></div>
             <div class="project-preview project-emblem" data-code="OPEN MODELS // NEURAL" aria-hidden="true">
               <svg viewBox="0 0 180 110" fill="none" stroke-width="3" stroke-linecap="square">
                 <path class="neon-cyan" d="M46 55l54-25M46 55l54 25M100 30l34 25M100 80l34-25"/>
