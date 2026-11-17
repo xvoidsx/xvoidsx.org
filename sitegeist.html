@@ -238,6 +238,12 @@
       color: var(--green);
       font: 500 12px/1.4 var(--mono);
     }
+    .hero-ghost {
+      width: 72px;
+      height: 72px;
+      margin: 0 0 18px;
+      filter: drop-shadow(0 0 18px color-mix(in srgb, var(--pink) 55%, transparent));
+    }
     .kicker::before { content: "> "; color: var(--pink); }
     .hero h1 {
       max-width: 760px;
@@ -620,11 +626,12 @@
     <div class="page">
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
+          <img class="hero-ghost" src="assets/sitegeist-icon-128.png" width="72" height="72" alt="sitegeist ghost icon">
           <p class="kicker">browser sidebar assistant / harness bridge</p>
           <h1 id="hero-title">a ghost in <span>the sidebar,</span> a bridge to the wired.</h1>
           <p class="hero-lead"><strong>Your machine, your model, your browser.</strong> sitegeist is an AI assistant that lives in your browser sidebar — and a bridge that lets your terminal agents drive the same browser, in the background, while you keep using it.</p>
           <div class="hero-actions">
-            <a class="button" href="https://github.com/xvoidsx/sitegeist/releases/tag/v1.2.6">latest release · v1.2.6 ↗</a>
+            <a class="button" href="https://github.com/xvoidsx/sitegeist/releases/tag/v1.2.7">latest release · v1.2.7 ↗</a>
             <a class="button secondary" href="https://github.com/xvoidsx/sitegeist">source ↗</a>
           </div>
         </div>
@@ -692,7 +699,7 @@ npm run build        <span class="c-dim"># unpacked extension lands in dist-chro
         <ol class="steps" style="counter-reset: step 2">
           <li><strong>Load it unpacked.</strong> Open <code>brave://extensions</code> (or <code>chrome://extensions</code>), enable Developer mode, click Load unpacked, select <code>dist-chrome/</code>. Open the side panel with <code>Ctrl+Shift+S</code> and connect a provider — or add the "Ollama (local)" preset and point it at your own machine. Requires Chrome 141+ or the equivalent Chromium release.</li>
         </ol>
-        <div class="callout"><strong>Grab it from the release page.</strong> Releases are cut on GitHub — the <a href="https://github.com/xvoidsx/sitegeist/releases/tag/v1.2.6">latest release (v1.2.6)</a> is the build to run. See <a href="https://github.com/xvoidsx/sitegeist/releases">all releases</a> for the full list.</div>
+        <div class="callout"><strong>Grab it from the release page.</strong> Releases are cut on GitHub — the <a href="https://github.com/xvoidsx/sitegeist/releases/tag/v1.2.7">latest release (v1.2.7)</a> is the build to run. See <a href="https://github.com/xvoidsx/sitegeist/releases">all releases</a> for the full list.</div>
       </section>
 
       <section id="bridge" aria-labelledby="bridge-title">
@@ -721,7 +728,7 @@ args = [<span class="c-green">"mcp"</span>]</pre>
         <p class="section-intro">omp: the same <code>sitegeist.ts</code> works there — omp is a fork of pi, it auto-discovers <code>~/.omp/agent/extensions/</code>, and its legacy-pi-compat layer resolves the file's pi imports. Run the omp command above and restart omp. Or add an MCP server entry that runs <code>sitegeist mcp</code> instead. Full command list — <code>mcp</code>, <code>install</code>, <code>status</code>, <code>allow &lt;host&gt;</code>, <code>reload</code>, <code>debug</code>, <code>pi-extension</code> — lives in <code>cli/README.md</code> in the repo.</p>
         <div class="link-row">
           <a class="text-link" href="https://github.com/xvoidsx/sitegeist">repo</a>
-          <a class="text-link" href="https://github.com/xvoidsx/sitegeist/releases/tag/v1.2.6">latest release · v1.2.6</a>
+          <a class="text-link" href="https://github.com/xvoidsx/sitegeist/releases/tag/v1.2.7">latest release · v1.2.7</a>
           <a class="text-link" href="https://github.com/xvoidsx/sitegeist/blob/main/README.md">readme</a>
           <a class="text-link" href="https://github.com/xvoidsx/sitegeist/blob/main/CHANGELOG.md">changelog</a>
         </div>
@@ -732,7 +739,7 @@ args = [<span class="c-green">"mcp"</span>]</pre>
         <h2 id="closing-title">Take it, run it, make it yours.</h2>
         <p>AGPL-3.0. The source comes with it, as always — and the work happens in the open, on real hardware, on old machines that still have plenty to say.</p>
         <div class="hero-actions">
-          <a class="button" href="https://github.com/xvoidsx/sitegeist/releases/tag/v1.2.6">latest release · v1.2.6 ↗</a>
+          <a class="button" href="https://github.com/xvoidsx/sitegeist/releases/tag/v1.2.7">latest release · v1.2.7 ↗</a>
           <a class="button secondary" href="https://github.com/xvoidsx/sitegeist">xvoidsx/sitegeist ↗</a>
         </div>
       </section>
