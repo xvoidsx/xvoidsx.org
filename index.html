@@ -409,6 +409,8 @@
     .model-card p { margin: 0; color: var(--muted); font-size: 14px; }
     .model-count { display: block; margin-top: 18px; color: var(--ink); font: 600 clamp(34px, 4vw, 52px)/1 var(--display); }
     .model-count small { color: var(--muted); font: 500 12px/1 var(--mono); }
+    .model-download { display: inline-block; margin-top: 16px; padding: 9px 16px; border: 1px solid var(--pink); color: var(--pink); font: 500 12px/1 var(--mono); letter-spacing: .04em; text-decoration: none; transition: background .15s, color .15s; }
+    .model-download:hover { background: var(--pink); color: var(--bg); }
     .models-lead-foot { max-width: 820px; margin: 26px 0 0; color: var(--muted); font-size: 17px; }
     .models-lead-foot strong { color: var(--ink); font-weight: 600; }
     .models-lead-foot a { color: var(--cyan); text-decoration: none; }
@@ -1020,10 +1022,10 @@
           <p class="section-intro">Four open models, 1,324 downloads — no launch posts, no promotion. The 4B is the benchmark, and it is the one people reach for.</p>
         </div>
         <div class="model-cards">
-          <article class="model-card"><b>4B HERETIC // THE BENCHMARK</b><h3>DeepSeek-V4-Pro-Qwen3.5-4B <span>heretic</span></h3><p>Decensored with the Heretic method. 4.66B parameters, ~9.3 GB — the biggest model that still runs well on an old laptop. Still climbing, quietly.</p><span class="model-count">801 <small>downloads</small></span></article>
-          <article class="model-card"><b>9B HERETIC // THE TIER ABOVE</b><h3>DeepSeek-V4-Pro-Qwen3.5-9B <span>heretic</span></h3><p>The same method at 9.41B parameters, ~19 GB. Already in hand while the lab builds toward 12B and up.</p><span class="model-count">420 <small>downloads</small></span></article>
-          <article class="model-card"><b>LFM3-1.7B // THE STACK</b><h3>LFM3-1.7B <span>base</span></h3><p>Liquid's 1.7B, mirrored on our shelf — the model navi's agent stack runs on, driving a real browser from a 2014 ThinkPad. 63 downloads in its first day.</p><span class="model-count">63 <small>downloads</small></span></article>
-          <article class="model-card"><b>NANBEIGE4.3-3B // THE SHELF</b><h3>Nanbeige4.3-3B <span>base</span></h3><p>A looped-transformer 3B with a 512K context window, kept on the shelf for the bench. People found it anyway.</p><span class="model-count">40 <small>downloads</small></span></article>
+          <article class="model-card"><b>4B HERETIC // THE BENCHMARK</b><h3>DeepSeek-V4-Pro-Qwen3.5-4B <span>heretic</span></h3><p>Decensored with the Heretic method. 4.66B parameters, ~9.3 GB — the biggest model that still runs well on an old laptop. Still climbing, quietly.</p><span class="model-count">801 <small>downloads</small></span><a class="model-download" href="https://huggingface.co/xxvoidsxx/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic">download this model ↗</a></article>
+          <article class="model-card"><b>9B HERETIC // THE TIER ABOVE</b><h3>DeepSeek-V4-Pro-Qwen3.5-9B <span>heretic</span></h3><p>The same method at 9.41B parameters, ~19 GB. Already in hand while the lab builds toward 12B and up.</p><span class="model-count">420 <small>downloads</small></span><a class="model-download" href="https://huggingface.co/xxvoidsxx/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic">download this model ↗</a></article>
+          <article class="model-card"><b>LFM3-1.7B // THE STACK</b><h3>LFM3-1.7B <span>base</span></h3><p>Liquid's 1.7B, mirrored on our shelf — the model navi's agent stack runs on, driving a real browser from a 2014 ThinkPad. 63 downloads in its first day.</p><span class="model-count">63 <small>downloads</small></span><a class="model-download" href="https://huggingface.co/xxvoidsxx/LFM3-1.7B">download this model ↗</a></article>
+          <article class="model-card"><b>NANBEIGE4.3-3B // THE SHELF</b><h3>Nanbeige4.3-3B <span>base</span></h3><p>A looped-transformer 3B with a 512K context window, kept on the shelf for the bench. People found it anyway.</p><span class="model-count">40 <small>downloads</small></span><a class="model-download" href="https://huggingface.co/xxvoidsxx/Nanbeige4.3-3B">download this model ↗</a></article>
         </div>
         <p class="models-lead-foot"><strong>The stack behind them is LFM3 + sitegeist:</strong> a 1.7B model driving a real browser on a 2014 ThinkPad, local-first, no cloud. <a href="models.html">Read the write-up ↗</a> · <a href="sitegeist.html">sitegeist ↗</a> · <a href="https://huggingface.co/xxvoidsxx">Hugging Face ↗</a></p>
       </section>
