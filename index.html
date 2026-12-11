@@ -212,13 +212,45 @@
     }
     .signal-right a { color: var(--cyan); border-color: var(--hair); }
 
+    .zerotrace-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px 18px;
+      margin-top: 84px;
+      padding: 16px 20px;
+      border: 1px solid var(--pink);
+      border-left: 6px solid var(--pink-hot);
+      background: color-mix(in srgb, var(--pink) 9%, var(--surface));
+      box-shadow: 8px 8px 0 color-mix(in srgb, var(--pink) 14%, transparent);
+      text-decoration: none;
+    }
+    .zerotrace-banner:hover { background: color-mix(in srgb, var(--pink) 15%, var(--surface)); }
+    .zerotrace-banner .zt-tag {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .14em;
+      color: var(--red);
+      white-space: nowrap;
+    }
+    .zerotrace-banner .zt-head { font-size: clamp(19px, 2.6vw, 26px); font-weight: 700; line-height: 1.2; }
+    .zerotrace-banner .zt-sub { color: var(--muted); }
+    .zerotrace-banner .zt-cta {
+      margin-left: auto;
+      font-family: var(--mono);
+      font-weight: 600;
+      color: var(--green);
+      white-space: nowrap;
+    }
+
     .hero {
-      min-height: 100svh;
+      min-height: calc(100svh - 170px);
       display: grid;
       grid-template-columns: minmax(0,.9fr) minmax(430px,1.1fr);
       align-items: center;
       gap: clamp(42px, 7vw, 112px);
-      padding: 100px 0 74px;
+      padding: 64px 0 74px;
     }
     .hero-copy { position: relative; z-index: 2; }
     .hero-copy::before {
@@ -851,7 +883,7 @@
     footer > :last-child { text-align: right; }
 
     @media (max-width: 1120px) {
-      .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 132px; }
+      .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 56px; }
       .hero h1 { max-width: 900px; }
       .hero-stage { width: min(880px, 94%); margin-left: auto; }
       .project { grid-template-columns: 120px minmax(0,1fr); }
@@ -887,7 +919,7 @@
     @media (max-width: 520px) {
       .signal-right { display: none; }
       .signal-bar { grid-template-columns: 1fr; }
-      .hero { padding-top: 100px; }
+      .hero { padding-top: 48px; }
       .hero h1 { font-size: clamp(48px,16vw,72px); }
       .hero-actions { display: grid; grid-template-columns: 1fr; }
       .button { width: 100%; }
@@ -948,6 +980,12 @@
 
   <main>
     <div class="page">
+      <a class="zerotrace-banner" href="zerotrace.html">
+        <span class="zt-tag">⚠ TRACE ACT // H.R.11301</span>
+        <span class="zt-head">KYC for AI is not the answer.</span>
+        <span class="zt-sub">A new bill would put a checkpoint in front of open-weight downloads. Local AI is not the risk — centralizing control of it is.</span>
+        <span class="zt-cta">read zerotrace →</span>
+      </a>
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
           <p class="kicker">independent software / open hardware / smallweb</p>

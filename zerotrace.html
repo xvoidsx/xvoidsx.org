@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KYC for AI is not the answer — xvoidsx.org/zerotrace</title>
+<meta name="description" content="The TRACE Act would put a checkpoint in front of open-weight AI downloads. Local AI is not the risk — centralizing control of it is. Here's who's behind the bill, and where to sign.">
+<meta name="theme-color" content="#050408">
+<meta property="og:title" content="KYC for AI is not the answer">
+<meta property="og:description" content="Local AI is not the risk. Centralizing control of it is. The TRACE Act would put a checkpoint in front of open-weight AI — here's who's behind it, and where to sign.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xvoidsx.org/zerotrace.html">
+<style>
+  :root{
+    --bg:#050408;
+    --bg-2:#0a0810;
+    --panel:#0d0a14;
+    --panel-2:#120e1c;
+    --line:#231a33;
+    --line-hot:#3a2a55;
+    --text:#f2eef8;
+    --muted:#8f84a3;
+    --muted-2:#5c5270;
+    --pink:#ff10f0;
+    --green:#39ff14;
+    --cyan:#00ffff;
+    --red:#ff3131;
+    --white:#ffffff;
+    --pink-dim:#a30a9b;
+    --green-dim:#1f8c0d;
+    --cyan-dim:#0a8c8c;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --maxw:1080px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:var(--sans);line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:var(--green);text-decoration:none}
+  a:hover{text-decoration:underline;text-shadow:0 0 10px rgba(57,255,20,.55)}
+  :focus-visible{outline:2px solid var(--pink);outline-offset:3px;border-radius:4px}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+  .skip{position:absolute;left:-9999px}
+  .skip:focus{left:16px;top:16px;z-index:100;background:var(--pink);color:#050408;padding:10px 16px;border-radius:8px;font-weight:700}
+  ::selection{background:var(--pink);color:#050408}
+
+  /* ---------- nav ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(5,4,8,.86);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;gap:18px;height:60px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:14px;letter-spacing:.02em;color:var(--text);white-space:nowrap}
+  .brand:hover{text-decoration:none;text-shadow:none}
+  .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--pink);box-shadow:0 0 12px var(--pink),0 0 24px rgba(255,16,240,.4)}
+  .brand .slash{color:var(--muted-2)}
+  .brand .sub{color:var(--green)}
+  nav.links{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+  nav.links a{
+    font-family:var(--mono);font-size:12.5px;letter-spacing:.03em;
+    color:var(--muted);padding:7px 11px;border-radius:7px;white-space:nowrap;
+  }
+  nav.links a:hover{color:var(--cyan);background:var(--panel-2);text-decoration:none;text-shadow:0 0 8px rgba(0,255,255,.5)}
+  nav.links a.cta{color:#050408;background:var(--pink);font-weight:700;box-shadow:0 0 16px rgba(255,16,240,.35)}
+  nav.links a.cta:hover{background:#ff4df5;color:#050408;text-shadow:none}
+  @media (max-width:820px){ nav.links a:not(.cta){display:none} }
+
+  /* ---------- hero & animations ---------- */
+  .hero{
+    position:relative;
+    padding:84px 0 72px;
+    border-bottom:1px solid var(--line);
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background-image:
+      linear-gradient(to right, rgba(255,16,240,.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(57,255,20,.035) 1px, transparent 1px);
+    background-size:56px 56px;
+    mask-image:radial-gradient(ellipse 90% 70% at 50% 0%, #000 30%, transparent 78%);
+    -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%, #000 30%, transparent 78%);
+    pointer-events:none;
+  }
+  .hero::after{
+    content:"";position:absolute;top:-30%;right:-12%;width:640px;height:640px;
+    background:radial-gradient(circle, rgba(255,16,240,.14), rgba(57,255,20,.06) 40%, transparent 62%);
+    pointer-events:none;
+  }
+  .hero-grid{
+    position:relative;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);
+    gap:52px;align-items:center;
+  }
+  @media (max-width:900px){ .hero-grid{grid-template-columns:1fr;gap:34px} }
+  .eyebrow{
+    font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--green);margin:0 0 18px;
+    text-shadow:0 0 12px rgba(57,255,20,.45);
+  }
+  h1{
+    font-size:clamp(2.3rem,5.6vw,3.9rem);
+    line-height:1.03;letter-spacing:-.032em;margin:0 0 22px;font-weight:800;
+  }
+  h1 .strike{
+    background:linear-gradient(100deg,var(--pink),var(--cyan) 55%,var(--green));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 18px rgba(255,16,240,.35));
+  }
+  .lede{font-size:clamp(1.02rem,1.7vw,1.19rem);color:#c4b9d6;max-width:56ch;margin:0 0 30px}
+  .lede strong{color:var(--white);font-weight:650}
+  .btn-row{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;
+    font-family:var(--mono);font-size:13.5px;letter-spacing:.02em;font-weight:600;
+    padding:13px 22px;border-radius:9px;border:1px solid transparent;cursor:pointer;
+    transition:transform .15s ease, background .15s ease, border-color .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{text-decoration:none;transform:translateY(-1px);text-shadow:none}
+  .btn-primary{background:var(--pink);color:#050408;box-shadow:0 0 22px rgba(255,16,240,.32)}
+  .btn-primary:hover{background:#ff4df5;box-shadow:0 0 30px rgba(255,16,240,.5)}
+  .btn-ghost{background:transparent;color:var(--cyan);border-color:var(--line-hot)}
+  .btn-ghost:hover{border-color:var(--cyan);background:rgba(0,255,255,.06);box-shadow:0 0 16px rgba(0,255,255,.15)}
+
+  .hero-art{position:relative}
+  .hero-art svg{width:100%;height:auto;display:block;overflow:visible}
+
+  /* SVG Animations */
+  @keyframes spin { 100% { transform: rotate(360deg); } }
+  @keyframes dash { to { stroke-dashoffset: -34; } }
+  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+  @keyframes eq { 0%, 100% { transform: scaleY(0.5); } 50% { transform: scaleY(1.15); } }
+  @keyframes lock-glow {
+    0%, 100% { filter: drop-shadow(0 0 4px #ff3131); }
+    50% { filter: drop-shadow(0 0 18px #ff3131) drop-shadow(0 0 6px #ff10f0); }
+  }
+  @keyframes packet {
+    0% { transform: translateY(0); opacity: 0; }
+    10% { opacity: 1; }
+    75% { transform: translateY(38px) scale(1); opacity: 1; }
+    85% { transform: translateY(38px) scale(1.6); opacity: 0; }
+    100% { transform: translateY(0) scale(1); opacity: 0; }
+  }
+
+  .orbit-outer { transform-box: fill-box; transform-origin: center; animation: spin 40s linear infinite; }
+  .orbit-inner { transform-box: fill-box; transform-origin: center; animation: spin 25s linear infinite reverse; }
+  .barrier-line { animation: dash 1.5s linear infinite; }
+  .arrow-group { transform-box: fill-box; animation: bob 2.5s ease-in-out infinite; }
+  
+  .eq-bar { transform-box: fill-box; transform-origin: bottom; animation: eq 1s ease-in-out infinite alternate; }
+  .eq-1 { animation-duration: 0.8s; }
+  .eq-2 { animation-duration: 1.1s; animation-delay: 0.2s; }
+  .eq-3 { animation-duration: 0.6s; animation-delay: 0.4s; }
+
+  .lock-group { animation: lock-glow 2s ease-in-out infinite; }
+  .packet { transform-box: fill-box; transform-origin: center; animation: packet 2s ease-in-out infinite; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .orbit-outer, .orbit-inner, .barrier-line, .arrow-group, .eq-bar, .lock-group, .packet { animation: none !important; }
+  }
+
+  /* stat strip */
+  .stat-strip{
+    position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+    background:var(--line);border:1px solid var(--line);border-radius:12px;
+    overflow:hidden;margin-top:54px;
+  }
+  @media (max-width:780px){ .stat-strip{grid-template-columns:repeat(2,1fr)} }
+  .stat{background:var(--panel);padding:18px 20px}
+  .stat .n{font-family:var(--mono);font-size:1.45rem;font-weight:700;letter-spacing:-.02em;display:block}
+  .stat .l{font-size:12px;color:var(--muted);letter-spacing:.02em}
+  .stat.danger .n{color:var(--red);text-shadow:0 0 12px rgba(255,49,49,.4)}
+  .stat.good .n{color:var(--green);text-shadow:0 0 12px rgba(57,255,20,.35)}
+  .stat.neon .n{color:var(--pink);text-shadow:0 0 12px rgba(255,16,240,.4)}
+
+  /* ---------- sections ---------- */
+  section{padding:76px 0;border-bottom:1px solid var(--line)}
+  section:last-of-type{border-bottom:0}
+  h2{font-size:clamp(1.55rem,3.1vw,2.15rem);letter-spacing:-.022em;margin:0 0 14px;font-weight:750;line-height:1.15;}
+  .sec-lede{color:var(--muted);max-width:66ch;margin:0 0 34px;font-size:1.02rem}
+  .sec-lede strong{color:var(--text)}
+
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px;}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  @media (max-width:860px){ .grid-3,.grid-2{grid-template-columns:1fr} }
+
+  .card h3{margin:0 0 10px;font-size:1.02rem;letter-spacing:-.01em}
+  .card p{margin:0;color:#b3a8c4;font-size:.94rem}
+  .card .big{font-family:var(--mono);font-size:1.5rem;font-weight:700;color:var(--red);display:block;margin-bottom:8px;text-shadow:0 0 14px rgba(255,49,49,.35)}
+  .card.good-card .big{color:var(--green);text-shadow:0 0 14px rgba(57,255,20,.3)}
+  .tag{
+    display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--cyan);border:1px solid rgba(0,255,255,.3);
+    border-radius:5px;padding:3px 8px;margin-bottom:14px;
+  }
+
+  .note{
+    margin-top:22px;padding:14px 18px;border-left:3px solid var(--pink);
+    background:rgba(255,16,240,.055);border-radius:0 9px 9px 0;
+    font-size:.9rem;color:#c4b9d6;
+  }
+  .note strong{color:var(--pink)}
+
+  .note-green{border-left-color:var(--green);background:rgba(57,255,20,.05);}
+  .note-green strong{color:var(--green)}
+
+  /* ---------- bar charts ---------- */
+  .chart{margin-top:8px}
+  .chart-row{
+    display:grid;grid-template-columns:minmax(150px,210px) 1fr minmax(96px,auto);
+    align-items:center;gap:16px;padding:11px 0;border-bottom:1px dashed rgba(255,255,255,.05);
+  }
+  .chart-row:last-child{border-bottom:0}
+  .chart-label{font-size:.9rem;font-weight:600;line-height:1.3}
+  .chart-label span{display:block;font-weight:400;font-size:11.5px;color:var(--muted);font-family:var(--mono);letter-spacing:.02em;margin-top:3px}
+  .chart-track{height:26px;background:var(--panel-2);border-radius:6px;overflow:hidden;position:relative}
+  .chart-fill{
+    height:100%;width:0;border-radius:6px;transition:width 1.15s cubic-bezier(.22,.9,.25,1);
+    background:linear-gradient(90deg,var(--pink-dim),var(--pink));box-shadow:0 0 14px rgba(255,16,240,.35);
+  }
+  .chart-fill.money{background:linear-gradient(90deg,#8c1a1a,var(--red));box-shadow:0 0 14px rgba(255,49,49,.3)}
+  .chart-fill.zero{background:repeating-linear-gradient(45deg,#2a0a14,#2a0a14 6px,#3a0e1c 6px,#3a0e1c 12px)}
+  .chart-value{font-family:var(--mono);font-size:.95rem;font-weight:700;text-align:right;white-space:nowrap;}
+  .chart-value.money{color:var(--red);text-shadow:0 0 10px rgba(255,49,49,.35)}
+  .chart-value.good{color:var(--green);text-shadow:0 0 10px rgba(57,255,20,.3)}
+  .chart-value.zero{color:var(--red)}
+  @media (max-width:700px){
+    .chart-row{grid-template-columns:1fr;gap:7px;padding:14px 0}
+    .chart-value{text-align:left}
+    .chart-track{height:22px}
+  }
+  .chart-scale{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;color:var(--muted-2);letter-spacing:.06em;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);}
+
+  /* ---------- table ---------- */
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+  table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:620px}
+  th{text-align:left;font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--cyan);font-weight:600;padding:15px 18px;border-bottom:1px solid var(--line);background:var(--panel-2);}
+  td{padding:16px 18px;border-bottom:1px solid rgba(255,255,255,.04);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td.co{font-weight:650;white-space:nowrap}
+  td.co small{display:block;font-weight:400;color:var(--muted);font-family:var(--mono);font-size:11px;margin-top:2px}
+  .badge{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;padding:4px 10px;border-radius:5px;white-space:nowrap;}
+  .badge.builder{color:var(--green);background:rgba(57,255,20,.08);border:1px solid rgba(57,255,20,.3);box-shadow:0 0 10px rgba(57,255,20,.1)}
+  .badge.holdout{color:var(--red);background:rgba(255,49,49,.08);border:1px solid rgba(255,49,49,.32)}
+
+  /* ---------- pledge ---------- */
+  .pledge-sec{background:radial-gradient(ellipse 70% 60% at 50% 0%, rgba(255,16,240,.06), transparent 70%),linear-gradient(180deg,transparent,rgba(57,255,20,.02));}
+  .pledge-card{max-width:740px;margin:0 auto;text-align:center;padding:44px 30px;border:1px solid var(--line-hot);position:relative;}
+  .pledge-card::before{
+    content:"";position:absolute;inset:-1px;border-radius:14px;pointer-events:none;
+    background:linear-gradient(140deg,rgba(255,16,240,.22),transparent 35%,transparent 65%,rgba(0,255,255,.16));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude;
+  }
+  .pledge-card h3{font-size:1.4rem;margin:0 0 12px;letter-spacing:-.015em}
+  .pledge-card p{color:#b3a8c4;max-width:54ch;margin:0 auto 26px}
+  .pledge-card .btn{font-size:15px;padding:16px 32px}
+  .pledge-meta{font-family:var(--mono);font-size:11px;color:var(--muted-2);margin:24px 0 0;letter-spacing:.03em;line-height:1.7;}
+  .pledge-meta b{color:var(--green);font-weight:600}
+
+  .rti-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:26px;max-width:740px;margin-left:auto;margin-right:auto;}
+  @media (max-width:600px){ .rti-stats{grid-template-columns:1fr} }
+  .rti-stat{background:var(--panel);padding:16px 18px;text-align:center;transition:background .2s ease}
+  .rti-stat:hover{background:var(--panel-2)}
+  .rti-stat .n{font-family:var(--mono);font-size:1.25rem;font-weight:700;display:block;color:var(--cyan);text-shadow:0 0 12px rgba(0,255,255,.3)}
+  .rti-stat .l{font-size:11.5px;color:var(--muted);font-family:var(--mono);letter-spacing:.04em}
+
+  /* ---------- action cards ---------- */
+  .action{display:flex;gap:16px;align-items:flex-start}
+  .action .ico{flex:0 0 auto;width:44px;height:44px;border-radius:11px;background:rgba(255,16,240,.07);border:1px solid rgba(255,16,240,.28);display:grid;place-items:center;}
+  .action .ico svg{width:21px;height:21px;stroke:var(--pink);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+  /* ---------- details / email template ---------- */
+  details summary::-webkit-details-marker { display: none; }
+  details summary { list-style: none; cursor:pointer; font-family:var(--mono); font-size:12.5px; color:var(--cyan); margin-top:14px;}
+  details summary:hover { text-shadow: 0 0 8px rgba(0,255,255,.5); }
+  details summary::before { content: "▶ "; color: var(--pink); font-size: 10px; transition: transform .2s; display: inline-block; }
+  details[open] summary::before { transform: rotate(90deg); }
+  pre {
+    background: var(--bg-2); padding: 16px; border-radius: 8px; overflow-x: auto;
+    font-family: var(--mono); font-size: 12.5px; color: var(--muted); white-space: pre-wrap;
+    margin-top: 12px; border: 1px solid var(--line); line-height: 1.5;
+  }
+
+  /* ---------- sources / footer ---------- */
+  .sources{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:9px}
+  .sources li{font-size:.855rem;color:var(--muted);padding-left:18px;position:relative;line-height:1.55;}
+  .sources li::before{content:"›";position:absolute;left:0;color:var(--pink-dim);font-family:var(--mono);}
+  footer{padding:56px 0 70px;border-top:1px solid var(--line);background:#030205}
+  .foot-inner{display:grid;gap:20px}
+  .disclaimer{font-size:.78rem;color:#5c5270;line-height:1.7;max-width:82ch}
+  .disclaimer strong{color:#8f84a3}
+  .foot-brand{font-family:var(--mono);font-size:12.5px;color:var(--muted);letter-spacing:.04em}
+  .foot-brand b{color:var(--pink)}
+  .foot-brand span{color:var(--green)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="/">
+      <span class="dot" aria-hidden="true"></span>
+      xvoidsx<span class="slash">/</span><span class="sub">zerotrace</span>
+    </a>
+    <nav class="links" aria-label="Sections">
+      <a href="#bill">The bill</a>
+      <a href="#money">The money</a>
+      <a href="#industry">The industry</a>
+      <a href="#myth">Myth vs fact</a>
+      <a href="#act">Take action</a>
+      <a class="cta" href="#pledge">Sign the pledge</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">TRACE Act · introduced Dec 9, 2026</p>
+        <h1>KYC for AI is <span class="strike">not the answer.</span></h1>
+        <p class="lede">
+          We build small models so intelligence fits on the hardware people already own.
+          A bill in Congress would put a <strong>checkpoint in front of every open-weight download</strong>
+          and fine the people who refuse to show ID. That is not safety. It is a moat.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#pledge">Sign the pledge</a>
+          <a class="btn btn-ghost" href="#bill">See the bill</a>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 420 400" role="img">
+          <defs>
+            <radialGradient id="glow" cx="50%" cy="42%" r="52%">
+              <stop offset="0%" stop-color="#ff10f0" stop-opacity=".22"/>
+              <stop offset="100%" stop-color="#ff10f0" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#a30a9b"/><stop offset="100%" stop-color="#39ff14"/>
+            </linearGradient>
+            <linearGradient id="lock" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ff3131"/><stop offset="100%" stop-color="#ff10f0"/>
+            </linearGradient>
+          </defs>
+
+          <circle cx="210" cy="168" r="168" fill="url(#glow)"/>
+
+          <g class="orbit-outer">
+            <circle cx="210" cy="168" r="126" fill="none" stroke="#231a33" stroke-width="1"/>
+          </g>
+          <g class="orbit-inner">
+            <circle cx="210" cy="168" r="86" fill="none" stroke="#231a33" stroke-width="1" stroke-dasharray="3 7"/>
+          </g>
+
+          <rect x="150" y="108" width="120" height="120" rx="16" fill="#0d0a14" stroke="#3a2a55" stroke-width="1.5"/>
+          <rect x="172" y="130" width="76" height="76" rx="9" fill="#120e1c" stroke="#231a33"/>
+          
+          <path d="M198 152v26" class="eq-bar eq-1" stroke="url(#bar)" stroke-width="5" stroke-linecap="round"/>
+          <path d="M210 146v38" class="eq-bar eq-2" stroke="url(#bar)" stroke-width="5" stroke-linecap="round"/>
+          <path d="M222 158v20" class="eq-bar eq-3" stroke="url(#bar)" stroke-width="5" stroke-linecap="round"/>
+
+          <g stroke="#3a2a55" stroke-width="2.5" stroke-linecap="round">
+            <path d="M170 92v16M210 92v16M250 92v16M170 228v16M210 228v16M250 228v16"/>
+            <path d="M134 128h16M134 168h16M134 208h16M270 128h16M270 168h16M270 208h16"/>
+          </g>
+
+          <g class="arrow-group">
+            <path d="M210 258v34" stroke="#39ff14" stroke-width="7" stroke-linecap="round" opacity=".55"/>
+            <path d="M192 278l18 18 18-18" stroke="#39ff14" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".55"/>
+            <circle cx="210" cy="258" r="4" fill="#39ff14" class="packet"/>
+          </g>
+
+          <line class="barrier-line" x1="60" y1="318" x2="360" y2="318" stroke="#ff3131" stroke-width="2" stroke-dasharray="9 8" opacity=".9"/>
+          
+          <g class="lock-group" transform="translate(210,318)">
+            <rect x="-30" y="-16" width="60" height="46" rx="10" fill="#0d0a14" stroke="url(#lock)" stroke-width="2"/>
+            <path d="M-12 0v-9a12 12 0 0 1 24 0v9" fill="none" stroke="#ff10f0" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="0" cy="8" r="3.6" fill="#ff3131"/>
+            <path d="M0 12v7" stroke="#ff3131" stroke-width="2.5" stroke-linecap="round"/>
+          </g>
+
+          <g stroke="#4a3a62" stroke-width="2" fill="none" opacity=".95">
+            <rect x="96" y="336" width="60" height="40" rx="4"/>
+            <path d="M84 380h84"/>
+            <rect x="186" y="340" width="30" height="46" rx="6"/>
+            <path d="M197 380h8"/>
+            <rect x="238" y="352" width="52" height="34" rx="4"/>
+            <path d="M248 362h14M248 370h24M248 378h10"/>
+          </g>
+          <text x="126" y="398" fill="#5c5270" font-family="ui-monospace,monospace" font-size="10" letter-spacing="2">LOCAL</text>
+          <text x="238" y="398" fill="#5c5270" font-family="ui-monospace,monospace" font-size="10" letter-spacing="2">DEVICES</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="stat-strip">
+        <div class="stat danger"><span class="n">$50,000</span><span class="l">fine per platform violation</span></div>
+        <div class="stat danger"><span class="n">$10,000</span><span class="l">penalty for individual users</span></div>
+        <div class="stat good"><span class="n">1.1T</span><span class="l">parameters Amazon just gave away</span></div>
+        <div class="stat neon"><span class="n">1</span><span class="l">major US lab still holding out</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= OUR ANSWER ================= -->
+  <section id="answer" style="padding-top:60px;padding-bottom:60px;background:var(--bg-2)">
+    <div class="wrap">
+      <p class="eyebrow">Our answer</p>
+      <h2>We build small models so intelligence fits on your hardware.</h2>
+      <p class="sec-lede">
+        At xvoidsx, we believe the best defense against centralized AI is a model you can run in your pocket. 
+        Our work is built on small, highly capable architectures like <strong>LFM3</strong>, specifically designed for 
+        edge devices, laptops, and phones. If they put a checkpoint on Hugging Face, we will hand out the weights ourselves. 
+        The intelligence belongs on your machine, not behind an API.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= THE BILL ================= -->
+  <section id="bill">
+    <div class="wrap">
+      <p class="eyebrow">01 — The legislation</p>
+      <h2>The TRACE Act would license the act of downloading a file.</h2>
+      <p class="sec-lede">
+        Introduced December 9, 2026 by Rep. Josh Gottheimer (D-NJ) and Rep. John Moolenaar (R-MI).
+        It is not law. It has not been voted on. It is a bill — and it is written to make the
+        open-weight ecosystem pay for the crimes of a state actor.
+      </p>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="tag">Mechanism</span>
+          <h3>Identity checks on downloads</h3>
+          <p>Platforms such as Hugging Face and GitHub would have to verify who is uploading and downloading “powerful AI models” and hacking tools tied to foreign adversaries — China named explicitly.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Enforcement</span>
+          <span class="big">$50k / $10k</span>
+          <h3>Fines at both ends</h3>
+          <p>Up to <strong>$50,000</strong> per violation for non-compliant platforms, and penalties up to <strong>$10,000</strong> for individual users. The student running a 4B model on a laptop is in scope.</p>
+        </div>
+        <div class="card">
+          <span class="tag">The rationale</span>
+          <h3>“We need to know who is using it”</h3>
+          <p>Gottheimer argues state-backed actors already use free open-source AI to automate attacks. Moolenaar: <em>“If they host a Chinese model, they need to know who is using it.”</em></p>
+        </div>
+      </div>
+
+      <div class="note">
+        <strong>Why this lands on local AI:</strong> once weights are on your disk, the original
+        developer has no visibility and no kill switch. That is the point of open weights — and it is
+        why the bill targets the <em>chokepoints</em> instead: the hosting platforms and the cloud
+        providers. Your laptop is downstream of the checkpoint.
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= THE MONEY ================= -->
+  <section id="money">
+    <div class="wrap">
+      <p class="eyebrow">02 — Follow the money</p>
+      <h2>Both sponsors took money from people who work at one company.</h2>
+      <p class="sec-lede">
+        Individual contribution records list <strong>Anthropic</strong> as the employer for donors to
+        both sponsors — the only major U.S. lab that has not shipped open weights. That is a pattern
+        worth naming, not a verdict. Gifts are not a lobbying position; they are a signal of who has
+        the ear of the people writing the rules.
+      </p>
+
+      <div class="card">
+        <div class="chart" id="money-chart">
+          <div class="chart-row">
+            <div class="chart-label">Rep. John Moolenaar<span>R-MI · 6 donors · 7 gifts · Sep 2025–Oct 2026</span></div>
+            <div class="chart-track"><div class="chart-fill money" style="--w:100%"></div></div>
+            <div class="chart-value money">$31,750</div>
+          </div>
+          <div class="chart-row">
+            <div class="chart-label">Rep. Josh Gottheimer<span>D-NJ · 2 donors · 6 gifts · Jan 2026</span></div>
+            <div class="chart-track"><div class="chart-fill money" style="--w:75.6%"></div></div>
+            <div class="chart-value money">$24,000</div>
+          </div>
+          <div class="chart-scale"><span>$0</span><span>All to “Moolenaar for Congress” and “Josh for Jersey” + Jersey Values PAC</span><span>$32k</span></div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:16px">
+        <div class="card">
+          <span class="tag">On the record</span>
+          <h3>Gottheimer has praised Anthropic for “taking action”</h3>
+          <p>The sponsor has corresponded directly with CEO Dario Amodei. Anthropic’s public line is that it has <em>never advocated for a ban on open-weight models</em>. Both things can be true — and the money still points one direction.</p>
+        </div>
+        <div class="card good-card">
+          <span class="tag" style="color:var(--green);border-color:rgba(57,255,20,.3)">Meanwhile</span>
+          <h3>The rest of the industry signed the other letter</h3>
+          <p>Nvidia, Microsoft, Meta, IBM, AMD, Dell, Hugging Face, Palantir and major VCs urged lawmakers against premature restrictions on open models. Google and OpenAI joined within 48 hours rather than be isolated. Anthropic stayed out.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= THE INDUSTRY ================= -->
+  <section id="industry">
+    <div class="wrap">
+      <p class="eyebrow">03 — The direction of travel</p>
+      <h2>The industry already voted. They voted for open weights.</h2>
+      <p class="sec-lede">
+        This is not a fight between hobbyists and Washington. It is a fight between Washington and
+        the companies that own the chips, the cloud, and the enterprise data centers.
+      </p>
+
+      <div class="card">
+        <h3 style="margin-bottom:4px">Parameters released as open weights</h3>
+        <p style="margin-bottom:20px;color:var(--muted);font-size:.88rem">Total parameters published under a permissive license, downloadable to your own hardware.</p>
+        <div class="chart" id="param-chart">
+          <div class="chart-row">
+            <div class="chart-label">Amazon · Ergo-1.0<span>Dec 1, 2026 · 1.1T total / 55B active · 1M context</span></div>
+            <div class="chart-track"><div class="chart-fill" style="--w:100%"></div></div>
+            <div class="chart-value good">1,100B</div>
+          </div>
+          <div class="chart-row">
+            <div class="chart-label">Thinking Machines · Inkling 2 Small<span>Apache 2.0 · 594B total / 17B active</span></div>
+            <div class="chart-track"><div class="chart-fill" style="--w:54%"></div></div>
+            <div class="chart-value good">594B</div>
+          </div>
+          <div class="chart-row">
+            <div class="chart-label">Google · Gemma 4<span>Apache 2.0 · runs on a single GPU</span></div>
+            <div class="chart-track"><div class="chart-fill" style="--w:2.8%;min-width:14px"></div></div>
+            <div class="chart-value good">31B</div>
+          </div>
+          <div class="chart-row">
+            <div class="chart-label">Anthropic · <span>no open-weight release</span></div>
+            <div class="chart-track"><div class="chart-fill zero" style="--w:0%;min-width:14px"></div></div>
+            <div class="chart-value zero">0</div>
+          </div>
+          <div class="chart-scale"><span>0</span><span>Linear scale · total parameters</span><span>1.1T</span></div>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-top:20px">
+        <table>
+          <caption class="skip">Open-weight commitment by company</caption>
+          <thead>
+            <tr><th scope="col">Company</th><th scope="col">Open-weight commitment</th><th scope="col">Status</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="co">Amazon<small>owns the cloud</small></td>
+              <td>Ergo-1.0 — 1.1T total / 55B active, weights on Hugging Face. Sold on Bedrock <em>and</em> given away.</td>
+              <td><span class="badge builder">Builder</span></td>
+            </tr>
+            <tr>
+              <td class="co">Meta<small>advertising business model</small></td>
+              <td>Llama 4 and the Muse family. Commoditizing rivals’ API pricing costs Meta nothing.</td>
+              <td><span class="badge builder">Builder</span></td>
+            </tr>
+            <tr>
+              <td class="co">Google<small>Apache 2.0</small></td>
+              <td>Gemma 3 and Gemma 4 (31B, Apache 2.0) — small enough to run locally, permissive enough to build on.</td>
+              <td><span class="badge builder">Builder</span></td>
+            </tr>
+            <tr>
+              <td class="co">Thinking Machines<small>Apache 2.0</small></td>
+              <td>Inkling 2 Small — 594B total / 17B active, released after external safety testing.</td>
+              <td><span class="badge builder">Builder</span></td>
+            </tr>
+            <tr>
+              <td class="co">Anthropic<small>the outlier</small></td>
+              <td>No open-weight models. The only major U.S. lab on the other side of this line — and the employer named by donors to both sponsors.</td>
+              <td><span class="badge holdout">Holdout</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note note-green">
+        <strong>The headline:</strong> even Amazon is shipping open weights now.
+        The KYC bills are fighting the industry’s direction of travel — and asking American developers
+        to show a passport to download a file that a trillion-dollar company just published for free.
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MYTH VS FACT ================= -->
+  <section id="myth">
+    <div class="wrap">
+      <p class="eyebrow">04 — Myth vs Fact</p>
+      <h2>The "national security" argument doesn't survive contact with reality.</h2>
+      <div class="grid-2">
+        <div class="card" style="border-left:3px solid var(--red)">
+          <span class="tag" style="color:var(--red);border-color:rgba(255,49,49,.3)">The Myth</span>
+          <h3>"Open weights are a security risk because bad actors can download them."</h3>
+          <p>Sponsors argue that foreign hackers will use open models to automate cyberattacks, and KYC will stop them.</p>
+        </div>
+        <div class="card" style="border-left:3px solid var(--green)">
+          <span class="tag">The Fact</span>
+          <h3>Open weights are already out. You cannot un-share them.</h3>
+          <p>A state actor can strip metadata, use a VPN, or host the model on their own servers. KYC doesn't stop a hacker in Beijing; it stops the American student, the independent researcher, and the small lab from running a model on their own laptop. It creates a police state for code.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PLEDGE → RTI ================= -->
+  <section id="pledge" class="pledge-sec">
+    <div class="wrap">
+      <p class="eyebrow">05 — The pledge</p>
+      <h2>Local AI is not the risk. Centralizing control of it is.</h2>
+      <p class="sec-lede">
+        We were going to run our own signature drive. But a petition is only as good as the
+        infrastructure behind it — and we'd rather amplify organizers we trust than split the
+        count. That's why this section points to <strong>Right to Intelligence</strong>: a
+        grassroots campaign run by people we deeply respect in the open-source and local-AI
+        community, fighting for the right to download, own, run, study, modify, and share open
+        AI models. They already have a live petition, a model bill, and state-by-state call
+        scripts. We are the constituency that makes open weights worth defending. They are
+        the ones making that constituency count.
+      </p>
+
+      <div class="card pledge-card">
+        <span class="tag">External petition</span>
+        <h3>Sign the Right to Intelligence petition</h3>
+        <p>
+          Ten seconds. Email and state, nothing else. Then, if you're willing,
+          use their two-minute call script for your state legislature.
+        </p>
+        <a class="btn btn-primary"
+           href="https://righttointelligence.org/"
+           target="_blank" rel="noopener noreferrer">
+          Go to righttointelligence.org →
+        </a>
+        <p class="pledge-meta">
+          Opens in a new tab · RTI stores <b>email + state only</b> · We do not receive your data
+        </p>
+      </div>
+
+      <div class="rti-stats">
+        <div class="rti-stat"><span class="n">3,251</span><span class="l">people have acted</span></div>
+        <div class="rti-stat"><span class="n">1,850</span><span class="l">US signatures</span></div>
+        <div class="rti-stat"><span class="n">50</span><span class="l">states active</span></div>
+      </div>
+
+      <div class="note" style="max-width:740px;margin-left:auto;margin-right:auto">
+        <strong>A petition and an email do different jobs.</strong> RTI's petition builds the
+        visible count. Your email to your representative builds the individual paper trail.
+        Do both — the template is in the section below.
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAKE ACTION ================= -->
+  <section id="act">
+    <div class="wrap">
+      <p class="eyebrow">06 — Do this now</p>
+      <h2>Three things, in order of impact.</h2>
+      <p class="sec-lede">Anger is cheap. Constituent pressure and a working local model are not.</p>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="action">
+            <div class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+            </div>
+            <div>
+              <h3>Call your representative</h3>
+              <p>Find them on GovTrack. Say the sentence, give your name and address so the call is counted. Calls beat emails by a wide margin.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="action">
+            <div class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            </div>
+            <div>
+              <h3>Run something today</h3>
+              <p>A 4B model on a laptop. A 1.7B on an old ThinkPad. A 0.6B on practically anything. Then show someone else how you did it.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="action">
+            <div class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+            </div>
+            <div>
+              <h3>Make it visible</h3>
+              <p>Host a workshop. Write an op-ed for your local paper. Tell your rep you’re a constituent who runs models — that’s a constituency they didn’t know existed.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h3>Email your representative</h3>
+        <p>A paper trail is powerful. Copy, paste, and send this exact text to your representative's contact form.</p>
+        <details>
+          <summary>Click to view the email template</summary>
+          <pre>Subject: I Oppose the TRACE Act and KYC for Open-Weight AI
+
+Dear [Representative Name],
+
+I am a constituent from [City, State]. I work in software development and open-source AI. I am writing to urge you to oppose the TRACE Act and any legislation that would require KYC (Know Your Customer) identity verification for downloading open-weight AI models.
+
+This bill would not stop malicious actors; they will strip weights or use VPNs. Instead, it would criminalize the exact people who make American AI competitive: students, independent researchers, and small labs.
+
+I run local AI models on my own hardware. I will not vote for any candidate who supports this mandate.
+
+Thank you,
+[Your Name]
+[Your Address]</pre>
+        </details>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <span class="tag">Sources</span>
+        <ul class="sources">
+          <li>TRACE Act text and sponsor statements, introduced December 9, 2026 — via GovTrack and sponsor press releases.</li>
+          <li>Individual campaign contribution records listing Anthropic as donor employer — FEC filings for “Moolenaar for Congress,” “Josh for Jersey,” and Jersey Values PAC.</li>
+          <li>“Open Weights and American AI Leadership” industry letter, July 2026, and subsequent signatories.</li>
+          <li>Public model cards for Ergo-1.0, Inkling 2 Small, Gemma 3/4, and Llama 4 — Hugging Face.</li>
+          <li>Company statements on cloud-provider KYC proposals and pre-release evaluation policy, 2026.</li>
+          <li>Right to Intelligence campaign figures and framing — righttointelligence.org, retrieved December 2026.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div class="foot-brand"><b>xvoidsx</b><span> / zerotrace</span> — small models, local agents, ordinary hardware.</div>
+    <p class="disclaimer">
+      <strong>zerotrace by xvoidsx. Not authorized by any candidate or candidate’s committee.</strong><br>
+      This page is commentary and advocacy. It is not affiliated with, endorsed by, or funded by Amazon,
+      Meta, Google, Thinking Machines, Anthropic, Hugging Face, GitHub, or Right to Intelligence;
+      company and organization names appear for identification and criticism only. Contribution figures
+      are drawn from public campaign finance records and describe donations by individuals listing a
+      company as their employer — they do not establish that any company directed or endorsed a donation
+      or a bill. The TRACE Act is proposed legislation and is not currently law. Nothing here is legal advice.
+    </p>
+    <div class="foot-brand" style="font-size:11.5px;color:#5c5270">
+      Last updated December 11, 2026 · xvoidsx.org/zerotrace · no trackers, no external requests
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // ---- animate charts on scroll ----
+  var rows = document.querySelectorAll('.chart-row');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.querySelectorAll('.chart-fill').forEach(function (f) {
+            f.style.width = f.style.getPropertyValue('--w') || '0%';
+          });
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.4 });
+    rows.forEach(function (r) { io.observe(r); });
+  } else {
+    rows.forEach(function (r) {
+      r.querySelectorAll('.chart-fill').forEach(function (f) {
+        f.style.width = f.style.getPropertyValue('--w') || '0%';
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
